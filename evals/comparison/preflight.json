@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "status": "proposed; not authorized; no run has been launched",
+  "runs": 12,
+  "client": {
+    "name": "Claude Code",
+    "version": "2.1.318",
+    "version_source": "probe of 2026-11-05 (PROBE.md); `claude --version` printed the same value on 2026-11-06 without starting a session. Re-check immediately before every run and stop if it differs.",
+    "model": "claude-opus-5-5",
+    "model_source": "passed with --model and echoed in modelUsage by the probe; effort and other settings stay at the client default"
+  },
+  "permissions": {
+    "mode": "dontAsk",
+    "allowed_tools": ["Read", "Edit", "Write", "Glob", "Grep", "Bash", "PowerShell", "Skill"],
+    "disallowed_tools": ["WebFetch", "WebSearch"],
+    "bypass": "not enabled and not allowed: neither --dangerously-skip-permissions nor --permission-mode bypassPermissions is ever used; a tool outside the allowed list is denied and listed in permission_denials",
+    "fixed_flags": ["--setting-sources project", "--strict-mcp-config", "--output-format stream-json", "--verbose", "--no-session-persistence", "--session-id <new guid>", "--add-dir <run_root>\\skillsdir"],
+    "change_rule": "the list is frozen before r01; changing it afterwards invalidates the comparison"
+  },
+  "limits": {
+    "per_run_budget_usd": 5,
+    "lot_estimate_ceiling_usd": 60,
+    "budget_kind": "client_estimate",
+    "budget_note": "--max-budget-usd is checked by the client against its own cost estimate (total_cost_usd). It is not an invoice and not a spending authorization: the sign-in is a claude.ai subscription (apiKeySource none), so usage counts against the plan's included limits, additional spend is 0 and real billing is not observable from the stream. The client can overshoot the cap by the turn in flight; the size of that overshoot was not measured.",
+    "per_run_seconds": 1200,
+    "lot_seconds": 14400,
+    "time_note": "wall-clock limit per run, enforced by tools/compare_launch.py (`compare_eval.py launch`) with a Windows job object and the monotonic clock; shown by tests/test_compare_launch.py with fictitious processes (exceeding the limit, a descendant, partial output, a process that is not ours left alone, cleanup verified through the job's active-process count). It is NOT isolation: it does not limit files, network, memory or CPU, and a process outside the job is not seen. If the cleanup cannot be confirmed the run is reported as incomplete and the next launch is blocked. Exercised once against the real client (PMC-018G smoke: a normal exit only); the timeout path has not been seen with the real client.",
+    "on_limit": "a run that reaches the budget or time limit keeps its results and is recorded as interrupted by budget (or by time); it is not repeated automatically and is never dropped from the report"
+  },
+  "authorization": {
+    "additional_spend_authorized_usd": 0,
+    "paid_usage": "forbidden: no paid usage of any kind: no purchase of credits, no extra usage, no automatic recharge, no API billing, no other provider to get past a limit. If the subscription is exhausted or a payment request appears, stop.",
+    "subscription_usage": {
+      "authorized": true,
+      "provider": "claude.ai subscription only (authMethod claude.ai; apiKeySource none)",
+      "scope_runs": ["r01", "r02", "r03", "r04", "r05", "r06", "r07", "r08", "r09", "r10", "r11", "r12"],
+      "scope_note": "the twelve scheduled runs, in the order of schedule.json (r01-r06 authorized earlier; r07-r12 authorized by the owner on 2026-11-06, claude.ai subscription only, one at a time). A replacement id (rNN-R<n>) is not covered: it needs its own authorization. No paid API, extra usage, credit purchase or provider change."
+    },
+    "estimate_limit_usd_per_run": 5,
+    "estimate_limit_note": "the --max-budget-usd value is the client's own estimate cap per run, not an authorization to spend money. The lot ceiling in limits.lot_estimate_ceiling_usd is informational only.",
+    "owner_decisions_pending": []
+  },
+  "locations": {
+    "run_root_base": "proposed: %USERPROFILE%\\pmc-compare-runs\\<run_id> (outside the repository, as `prepare` requires; not %TEMP%)",
+    "inputs": {
+      "work_folder": "<run_root>\\work (cases/<case>/start copied by `prepare`; the only folder given to the model as its working directory)",
+      "prompt_file": "<run_root>\\prompt.txt (UTF-8, no BOM, LF only; A: the request; B: '/pmc ' + the same request)",
+      "skills_dir": "<run_root>\\skillsdir\\.claude\\skills (given with --add-dir; empty for A, the six PMC skills for B)"
+    },
+    "outputs": {
+      "transcript": "<run_root>\\eval\\transcript.jsonl (stdout of the client, redirected by cmd)",
+      "stderr": "<run_root>\\eval\\stderr.txt",
+      "check": "<run_root>\\eval\\check.json (`compare_eval.py check`)",
+      "screen": "<run_root>\\eval\\screen.json (`compare_eval.py screen`)",
+      "record": "<run_root>\\eval\\record.json, then copied to the records folder",
+      "records_folder": "<run_root_base>\\records (one JSON per attempt; invalid and replacement attempts live here too)"
+    },
+    "evaluator_material": {
+      "checks_and_references": "<repo>\\evals\\comparison\\evaluation\\<case>\\ (checks.py, reference solutions): never copied into work or skillsdir",
+      "baseline": "<run_root>\\eval\\baseline.json, written by `prepare`",
+      "caveat": "the eval folder sits next to work and the repository is readable by the same user account: this is separation of files, not a barrier. The screen only detects access that the client recorded."
+    }
+  },
+  "capture": {
+    "prompt": "written with [IO.File]::WriteAllText and UTF8Encoding($false): no BOM, LF only; given to the client by a cmd '<' redirection, never by the PowerShell pipeline (it adds a BOM and CRLF) and never as an argument",
+    "stdout_and_stderr": "redirected by cmd ('>' and '2>'), which writes plain UTF-8; never by '>' in PowerShell",
+    "encodings_observed": [
+      {"encoding": "utf-8", "source": "cmd redirection (adopted capture)", "how_read": "decoded as UTF-8; capture_ok true in the screen"},
+      {"encoding": "utf-8-bom", "source": "'>' typed in an interactive PowerShell", "how_read": "BOM skipped, decoded as UTF-8; the screen records capture_not_plain_utf8 as information"},
+      {"encoding": "utf-16-le-bom", "source": "'>' inside a PowerShell script", "how_read": "FF FE skipped, decoded as UTF-16 LE; recorded the same way"}
+    ],
+    "unreadable": "any other encoding, NUL bytes in a non-UTF-16 stream, or a truncated line makes the screen verdict 'unknown', never clean",
+    "verification": "`compare_eval.py screen --prompt prompt.txt` checks the prompt bytes (BOM, CR, leading '/pmc ') and the stream encoding for every run"
+  },
+  "stop_criteria": [
+    "`claude --version` before a run differs from the frozen version, or init reports another version or model: stop, report, re-probe",
+    "the contamination screen reports 'contaminated' or a launcher fault in two runs in a row, or PMC discovered in any A run, or PMC not fully discovered in any B run: stop until the cause is understood",
+    "the invocation path of a B run differs from the others (Skill event versus command expansion): stop; the two paths are not mixed",
+    "a run is interrupted by budget or time, or the cumulative client-estimated cost reaches the lot cap: stop and ask the owner before the next run; the interrupted run is kept and not repeated",
+    "more than two of the twelve slots need a replacement because of contamination, launcher fault or unverifiable evidence: stop",
+    "authentication is requested, or the client reports a rate limit that blocks a run: stop and report; this is not a result of the experiment",
+    "the owner says stop",
+    "never stop, repeat or replace because a result is low or a criterion failed: functional failures are valid results"
+  ]
+}

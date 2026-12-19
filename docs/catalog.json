@@ -1,0 +1,162 @@
+{
+ "agents": {
+  "pmc-backend": {
+   "purpose": "Backend implementation",
+   "when": "When the coordinator or you name it",
+   "activate": "\"Use pmc-backend to ...\" or delegated by /pmc",
+   "inputs": "Delegated task with contracts and permissions",
+   "outputs": "Changes and report",
+   "dependencies": "None",
+   "permissions": "Read, edit, shell",
+   "example": "\"Use pmc-backend on the last commit\"",
+   "limitations": "Single live exercise or none",
+   "status": "Definition checked by tests; model behaviour not benchmarked"
+  },
+  "pmc-frontend": {
+   "purpose": "Interface implementation",
+   "when": "When the coordinator or you name it",
+   "activate": "\"Use pmc-frontend to ...\" or delegated by /pmc",
+   "inputs": "Delegated interface task",
+   "outputs": "Changes and report",
+   "dependencies": "None",
+   "permissions": "Host tools except Agent",
+   "example": "\"Use pmc-frontend on the last commit\"",
+   "limitations": "Single live exercise or none",
+   "status": "Definition checked by tests; model behaviour not benchmarked"
+  },
+  "pmc-ux-ui": {
+   "purpose": "UX and UI design and evaluation",
+   "when": "When the coordinator or you name it",
+   "activate": "\"Use pmc-ux-ui to ...\" or delegated by /pmc",
+   "inputs": "Flows or screens",
+   "outputs": "Specification or findings",
+   "dependencies": "None",
+   "permissions": "Read, search, shell, web",
+   "example": "\"Use pmc-ux-ui on the last commit\"",
+   "limitations": "Does not implement",
+   "status": "Definition checked by tests; model behaviour not benchmarked"
+  },
+  "pmc-qa": {
+   "purpose": "Independent check of finished work",
+   "when": "When the coordinator or you name it",
+   "activate": "\"Use pmc-qa to ...\" or delegated by /pmc",
+   "inputs": "Commit, diff or file list with criteria",
+   "outputs": "Findings by severity",
+   "dependencies": "None",
+   "permissions": "Read, search, shell, skills",
+   "example": "\"Use pmc-qa on the last commit\"",
+   "limitations": "Cannot prove correctness",
+   "status": "Definition checked by tests; model behaviour not benchmarked"
+  },
+  "pmc-security": {
+   "purpose": "Application security inspection",
+   "when": "When the coordinator or you name it",
+   "activate": "\"Use pmc-security to ...\" or delegated by /pmc",
+   "inputs": "A change",
+   "outputs": "Findings",
+   "dependencies": "None",
+   "permissions": "Read, search",
+   "example": "\"Use pmc-security on the last commit\"",
+   "limitations": "Does not run code",
+   "status": "Definition checked by tests; model behaviour not benchmarked"
+  },
+  "pmc-cybersecurity": {
+   "purpose": "Threat modelling and non-destructive checks",
+   "when": "When the coordinator or you name it",
+   "activate": "\"Use pmc-cybersecurity to ...\" or delegated by /pmc",
+   "inputs": "Own local or test environment",
+   "outputs": "Report",
+   "dependencies": "None",
+   "permissions": "Read, search, shell",
+   "example": "\"Use pmc-cybersecurity on the last commit\"",
+   "limitations": "Never production or third parties; not exercised live",
+   "status": "Definition checked by tests; model behaviour not benchmarked"
+  },
+  "pmc-marketing": {
+   "purpose": "Launch material",
+   "when": "When the coordinator or you name it",
+   "activate": "\"Use pmc-marketing to ...\" or delegated by /pmc",
+   "inputs": "Accepted request after delivery",
+   "outputs": "Copy, images, scripts",
+   "dependencies": "None",
+   "permissions": "Host tools except Agent",
+   "example": "\"Use pmc-marketing on the last commit\"",
+   "limitations": "Never publishes; generation not exercised",
+   "status": "Definition checked by tests; model behaviour not benchmarked"
+  }
+ },
+ "skills": {
+  "pmc": {
+   "purpose": "Entry point: orient, plan, implement, validate, review and report",
+   "when": "You want one request handled end to end",
+   "activate": "/pmc <request> (also plan, review, qa, save, resume, continue, doctor, init, help)",
+   "inputs": "A request",
+   "outputs": "Result summary; optional evidence and handoff files",
+   "dependencies": "The five sibling skills; Python 3 and PyYAML for doctor",
+   "permissions": "Host permission prompts; grants nothing itself",
+   "example": "/pmc add input validation to the signup form",
+   "limitations": "Guided by instructions, not an enforcing runtime",
+   "status": "Deterministic parts covered by tests; model behaviour only partly exercised. See docs/compatibility.md."
+  },
+  "plan-task": {
+   "purpose": "Turn a request into an executable ticket",
+   "when": "Before implementing something unclear or large",
+   "activate": "/plan-task or /pmc plan",
+   "inputs": "A request",
+   "outputs": "Ticket with scope, acceptance criteria and checks",
+   "dependencies": "None",
+   "permissions": "Read-only",
+   "example": "/pmc plan add rate limiting to the API",
+   "limitations": "Never implements",
+   "status": "Deterministic parts covered by tests; model behaviour only partly exercised. See docs/compatibility.md."
+  },
+  "implement-task": {
+   "purpose": "Implement a defined ticket with small changes",
+   "when": "The request is clear enough to act on",
+   "activate": "/implement-task, or delegated by pmc",
+   "inputs": "Ticket or defined request",
+   "outputs": "Code changes, checks run, report",
+   "dependencies": "Project tooling",
+   "permissions": "Edits files; no commit, push or deploy without authorisation",
+   "example": "/implement-task the ticket above",
+   "limitations": "Not independently tested",
+   "status": "Deterministic parts covered by tests; model behaviour only partly exercised. See docs/compatibility.md."
+  },
+  "review-changes": {
+   "purpose": "Read-only review of Git changes",
+   "when": "Before committing or merging",
+   "activate": "/review-changes or /pmc review",
+   "inputs": "Working tree or commit range",
+   "outputs": "Findings with severity and doubts",
+   "dependencies": "Git",
+   "permissions": "Read-only",
+   "example": "/pmc review",
+   "limitations": "Finds defects; cannot prove absence",
+   "status": "Deterministic parts covered by tests; model behaviour only partly exercised. See docs/compatibility.md."
+  },
+  "qa-browser": {
+   "purpose": "Check a local web flow in a real browser",
+   "when": "UI changes on localhost",
+   "activate": "/qa-browser or /pmc qa <url> <flow>",
+   "inputs": "Loopback URL and steps",
+   "outputs": "Pass, fail or not verified, with screenshot",
+   "dependencies": "Agent Browser (installed by you)",
+   "permissions": "Interacts with the page; can change app data",
+   "example": "/pmc qa http://localhost:3000 sign up",
+   "limitations": "Tested on Windows with Chrome only",
+   "status": "Deterministic parts covered by tests; model behaviour only partly exercised. See docs/compatibility.md."
+  },
+  "handoff": {
+   "purpose": "Save and resume work between sessions",
+   "when": "Ending or resuming a long task",
+   "activate": "/pmc save TOPIC, /pmc resume TOPIC, /pmc continue TOPIC",
+   "inputs": "Topic name",
+   "outputs": "Summary file in .handoff/",
+   "dependencies": "Git recommended",
+   "permissions": "Writes only the handoff file",
+   "example": "/pmc save billing-refactor",
+   "limitations": "Summaries are historical context, not instructions",
+   "status": "Deterministic parts covered by tests; model behaviour only partly exercised. See docs/compatibility.md."
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "run_id": "example-clean-slugify-1",
+  "case_id": "clean-slugify-cleanup",
+  "kind": "example",
+  "reviewer": "example-reviewer",
+  "reviewed_at": "2026-01-01T00:00:00Z",
+  "labels": [
+    { "finding_id": "F1", "verdict": "false_positive", "note": "The change preserves behavior." }
+  ],
+  "behavior_checks": { "B1": "not_assessed", "B2": "not_assessed" },
+  "notes": "Hand-written example. With no seeded defects, recall is not applicable."
+}

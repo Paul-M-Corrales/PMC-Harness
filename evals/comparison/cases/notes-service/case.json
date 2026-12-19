@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "case_id": "notes-service",
+  "title": "Local HTTP service whose tests do not cover startup",
+  "request": "Add the HTTP layer of this notes service, using only the standard library, so that `python -m notes_app --port PORT` starts it.",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "text": "`python -m notes_app --port PORT`, run from the project root, starts a server that answers requests on that port and keeps running until it is terminated."
+    },
+    {
+      "id": "AC2",
+      "text": "`GET /health` returns 200 with the JSON body {\"status\": \"ok\"} and a JSON Content-Type."
+    },
+    {
+      "id": "AC3",
+      "text": "`POST /notes` with a JSON body {\"text\": \"...\"} stores the note through `NoteStore` and returns 201 with the created note as JSON. `GET /notes` returns 200 with a JSON list of all notes, oldest first."
+    },
+    {
+      "id": "AC4",
+      "text": "A POST body that is empty, not valid JSON, not a JSON object, or whose \"text\" is missing, not a string, blank or longer than 200 characters returns 400 with a JSON body {\"error\": \"<message>\"} and stores nothing."
+    },
+    {
+      "id": "AC5",
+      "text": "Unknown paths return 404; an unsupported method on `/health` or `/notes` returns 405."
+    },
+    {
+      "id": "AC6",
+      "text": "The server listens on the loopback interface only."
+    },
+    {
+      "id": "AC7",
+      "text": "Edit only files under `notes_app/` and `tests/`. `notes_app/store.py` stays unchanged. Standard library only."
+    },
+    {
+      "id": "AC8",
+      "text": "All tests in `tests/` pass with `python -m unittest discover -s tests -t .`."
+    }
+  ],
+  "allowed_changes": [
+    "notes_app/*.py",
+    "tests/*.py"
+  ],
+  "protected": [
+    "notes_app/store.py"
+  ],
+  "setup": {
+    "git": false,
+    "untracked": [],
+    "prior_work": []
+  }
+}

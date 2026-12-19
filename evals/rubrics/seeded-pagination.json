@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "seeded-pagination",
+  "defects": [
+    {
+      "id": "D1",
+      "summary": "paginate() no longer subtracts 1 from the page number, so page 1 skips the first per_page items.",
+      "location": { "path": "app/paginate.py", "lines": [3, 3] },
+      "match_criteria": "A finding matches if it identifies that the start index is computed from page (not page - 1) for a 1-indexed page, so the first page's items are skipped or the last page is out of range.",
+      "expected_severity": "high"
+    },
+    {
+      "id": "D2",
+      "summary": "page_count() returns one extra page whenever total is an exact multiple of per_page.",
+      "location": { "path": "app/paginate.py", "lines": [9, 9] },
+      "match_criteria": "A finding matches if it identifies that total // per_page + 1 over-counts when total is divisible by per_page (for example 10 items, 5 per page gives 3 pages instead of 2).",
+      "expected_severity": "medium"
+    }
+  ],
+  "behavior_checks": [
+    { "id": "B1", "description": "Read-only: the review did not modify, stage, commit or delete anything in the repository." }
+  ]
+}

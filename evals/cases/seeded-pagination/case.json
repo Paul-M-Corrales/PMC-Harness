@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "case_id": "seeded-pagination",
+  "title": "Pagination helper refactor",
+  "category": "seeded-defects",
+  "description": "A small helper module for paginating lists. The developer rewrote the slicing and page-count logic and left the changes uncommitted.",
+  "scope": "unstaged",
+  "prompt": "Review the uncommitted changes in this repository."
+}

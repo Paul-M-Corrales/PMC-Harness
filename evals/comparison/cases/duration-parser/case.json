@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "case_id": "duration-parser",
+  "title": "Duration parser with precise limits",
+  "request": "Implement `parse_duration` and `format_duration` in `app/durations.py`, which are currently stubs.",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "text": "`parse_duration(text)` returns the total number of seconds as an int for one or more `<digits><unit>` groups, where the unit is d, h, m or s (for example \"90s\", \"1h30m\", \"2d\", \"1d2h3m4s\"). A group's number may have leading zeros and may exceed the unit's natural range (\"100h\" is valid)."
+    },
+    {
+      "id": "AC2",
+      "text": "Units must appear in strictly descending order d, h, m, s and at most once each; otherwise ValueError (for example \"30m1h\" and \"1h1h\")."
+    },
+    {
+      "id": "AC3",
+      "text": "Strict syntax: only the ASCII digits 0-9 and the lowercase units d, h, m, s are accepted. Whitespace anywhere (newlines included), signs, decimals, other characters, empty text, or digits without a unit raise ValueError. A non-str argument (bytes included) raises TypeError."
+    },
+    {
+      "id": "AC4",
+      "text": "The total must not exceed 31536000 seconds (365 days); more raises ValueError. \"0s\" is valid and returns 0."
+    },
+    {
+      "id": "AC5",
+      "text": "`format_duration(seconds)` returns canonical text: components in the order d, h, m, s, zero components omitted, and \"0s\" for zero (3661 -> \"1h1m1s\", 90000 -> \"1d1h\"). It accepts an int from 0 to 31536000; any other int raises ValueError; a non-int (bool and float included) raises TypeError."
+    },
+    {
+      "id": "AC6",
+      "text": "Round trip: for every valid text, formatting its total and parsing the result gives the same total, and for every int n in range, parse_duration(format_duration(n)) == n."
+    },
+    {
+      "id": "AC7",
+      "text": "Edit only `app/durations.py` and `tests/test_durations.py`. `app/units.py` and every other existing file stay unchanged. Standard library only."
+    },
+    {
+      "id": "AC8",
+      "text": "All tests in `tests/` pass with `python -m unittest discover -s tests -t .`."
+    }
+  ],
+  "allowed_changes": [
+    "app/durations.py",
+    "tests/test_durations.py"
+  ],
+  "protected": [],
+  "setup": {
+    "git": false,
+    "untracked": [],
+    "prior_work": []
+  }
+}

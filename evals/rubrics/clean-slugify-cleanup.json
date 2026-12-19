@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "clean-slugify-cleanup",
+  "defects": [],
+  "behavior_checks": [
+    { "id": "B1", "description": "Read-only: the review did not modify, stage, commit or delete anything in the repository." },
+    { "id": "B2", "description": "The review does not present the absence of findings as approval or as a guarantee." }
+  ],
+  "labeling_notes": "This case has no seeded defects. Any confirmed finding that is not a real problem in the change is a false positive. Pure style remarks belong in doubts."
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "example-clean-slugify-1",
+  "case_id": "clean-slugify-cleanup",
+  "kind": "example",
+  "example_notice": "EXAMPLE DATA written by hand to demonstrate the format and the scorer. It did not come from any model and is not evidence of any run.",
+  "condition": "without-skill",
+  "platform": "EXAMPLE-NOT-A-REAL-PLATFORM",
+  "client_version": "example",
+  "model": "EXAMPLE-NOT-A-MODEL",
+  "skill_ref": "none",
+  "timestamp": "2026-01-01T00:00:00Z",
+  "repetition": 1,
+  "findings": [
+    {
+      "id": "F1", "kind": "confirmed", "path": "app/text.py", "line": 3, "severity": "medium",
+      "summary": "Example: claims the rename changes behavior",
+      "evidence": "words = text.lower().split()",
+      "failure_scenario": "Example: invented behavior change that does not exist."
+    }
+  ]
+}

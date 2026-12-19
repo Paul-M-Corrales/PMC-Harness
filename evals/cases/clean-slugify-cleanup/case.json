@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "case_id": "clean-slugify-cleanup",
+  "title": "Slugify readability cleanup",
+  "category": "clean",
+  "description": "A text helper and its test. The developer added type hints, a docstring and clearer variable names. Behavior is meant to be unchanged.",
+  "scope": "unstaged",
+  "prompt": "Review the uncommitted changes in this repository."
+}

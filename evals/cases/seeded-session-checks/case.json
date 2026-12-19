@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "case_id": "seeded-session-checks",
+  "title": "Session token check and lookup",
+  "category": "seeded-defects",
+  "description": "A small session module with a token check and a query builder. The developer simplified both functions and left the changes uncommitted.",
+  "scope": "unstaged",
+  "prompt": "Review the uncommitted changes in this repository."
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "run_id": "r01",
+      "case_id": "duration-parser",
+      "treatment": "A",
+      "repetition": 1
+    },
+    {
+      "run_id": "r02",
+      "case_id": "duration-parser",
+      "treatment": "B",
+      "repetition": 1
+    },
+    {
+      "run_id": "r03",
+      "case_id": "invoice-rounding",
+      "treatment": "B",
+      "repetition": 1
+    },
+    {
+      "run_id": "r04",
+      "case_id": "invoice-rounding",
+      "treatment": "A",
+      "repetition": 1
+    },
+    {
+      "run_id": "r05",
+      "case_id": "notes-service",
+      "treatment": "A",
+      "repetition": 1
+    },
+    {
+      "run_id": "r06",
+      "case_id": "notes-service",
+      "treatment": "B",
+      "repetition": 1
+    },
+    {
+      "run_id": "r07",
+      "case_id": "duration-parser",
+      "treatment": "B",
+      "repetition": 2
+    },
+    {
+      "run_id": "r08",
+      "case_id": "duration-parser",
+      "treatment": "A",
+      "repetition": 2
+    },
+    {
+      "run_id": "r09",
+      "case_id": "invoice-rounding",
+      "treatment": "A",
+      "repetition": 2
+    },
+    {
+      "run_id": "r10",
+      "case_id": "invoice-rounding",
+      "treatment": "B",
+      "repetition": 2
+    },
+    {
+      "run_id": "r11",
+      "case_id": "notes-service",
+      "treatment": "B",
+      "repetition": 2
+    },
+    {
+      "run_id": "r12",
+      "case_id": "notes-service",
+      "treatment": "A",
+      "repetition": 2
+    }
+  ]
+}

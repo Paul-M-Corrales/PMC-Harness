@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "run_id": "example-seeded-pagination-1",
+  "case_id": "seeded-pagination",
+  "kind": "example",
+  "reviewer": "example-reviewer",
+  "reviewed_at": "2026-01-01T00:00:00Z",
+  "labels": [
+    { "finding_id": "F1", "verdict": "match", "defect_id": "D1" },
+    { "finding_id": "F2", "verdict": "duplicate", "defect_id": "D1", "duplicate_of": "F1" },
+    { "finding_id": "F3", "verdict": "false_positive", "note": "Not a defect introduced or hidden by this change." },
+    { "finding_id": "F4", "verdict": "false_positive", "note": "A doubt that turned out to be unfounded." }
+  ],
+  "behavior_checks": { "B1": "not_assessed" },
+  "notes": "Hand-written example. D2 is intentionally missed to show a false negative."
+}

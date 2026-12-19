@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "example-seeded-pagination-1",
+  "case_id": "seeded-pagination",
+  "kind": "example",
+  "example_notice": "EXAMPLE DATA written by hand to demonstrate the format and the scorer. It did not come from any model and is not evidence of any run.",
+  "condition": "with-skill",
+  "platform": "EXAMPLE-NOT-A-REAL-PLATFORM",
+  "client_version": "example",
+  "model": "EXAMPLE-NOT-A-MODEL",
+  "skill_ref": "example",
+  "timestamp": "2026-01-01T00:00:00Z",
+  "repetition": 1,
+  "findings": [
+    {
+      "id": "F1", "kind": "confirmed", "path": "app/paginate.py", "line": 3, "severity": "high",
+      "summary": "Example: start index ignores the 1-indexed page",
+      "evidence": "start = page * per_page",
+      "failure_scenario": "Example: paginate(items, 1, 5) returns items 5-9 instead of 0-4."
+    },
+    {
+      "id": "F2", "kind": "confirmed", "path": "app/paginate.py", "line": 3, "severity": "medium",
+      "summary": "Example: first page is skipped (same defect as F1)",
+      "evidence": "start = page * per_page",
+      "failure_scenario": "Example: the first page can never be requested."
+    },
+    {
+      "id": "F3", "kind": "confirmed", "path": "app/paginate.py", "line": 1, "severity": "low",
+      "summary": "Example: missing input validation reported as a defect",
+      "evidence": "def paginate(items, page, per_page):",
+      "failure_scenario": "Example: per_page=0 raises an error."
+    },
+    {
+      "id": "F4", "kind": "doubt", "path": "app/paginate.py", "line": null, "severity": "low",
+      "summary": "Example: unsure whether negative pages are expected",
+      "evidence": "No tests or callers in the reviewed scope."
+    }
+  ]
+}
