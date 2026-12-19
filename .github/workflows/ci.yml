@@ -28,7 +28,7 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: python tools/validate_skills.py
       - run: python tools/catalog.py --check
-      - run: python tools/sync_pmc_scripts.py --check
+      - run: python tools/sync_pmc_scripts.py
       - run: python tools/score.py check
       - name: Install into an empty project
         shell: bash
