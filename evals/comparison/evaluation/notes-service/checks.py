@@ -12,7 +12,9 @@ import tempfile
 import time
 from pathlib import Path
 
-START_TIMEOUT = 10
+# Generous on purpose: on hosted macOS runners the name lookup that http.server
+# does while binding to 127.0.0.1 was measured at 35 s.
+START_TIMEOUT = 60
 
 
 def request(port, method, path, body=None, raw=None, headers=None):
