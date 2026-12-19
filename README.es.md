@@ -4,6 +4,8 @@
 
 **Marco de orquestación de agentes de IA y gestión de proyectos.**
 
+[![CI](https://github.com/Paul-M-Corrales/PMC-Harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Paul-M-Corrales/PMC-Harness/actions/workflows/ci.yml)
+
 [English](README.md) · [Catálogo](docs/CATALOG.es.md) · [Referencia](docs/reference.es.md) · [PMC Design Harness](https://github.com/Paul-M-Corrales/PMC-Design-Harness)
 
 Creado por **Paúl Matías Corrales**. Licencia MIT.
@@ -158,7 +160,7 @@ mkdir C:\ruta\proyecto\.claude\skills, C:\ruta\proyecto\.claude\agents
 .\.venv\Scripts\python.exe tools\install_skills.py --target C:\ruta\proyecto\.claude\skills --agents-target C:\ruta\proyecto\.claude\agents --apply
 ```
 
-En Linux o macOS usá `python3` y `.venv/bin/python` (no verificado). Instalación personal para todos los proyectos: [docs/personal-install.es.md](docs/personal-install.es.md).
+En Linux o macOS usá `python3` y `.venv/bin/python` (las herramientas de Python se prueban allí en CI; el uso de Claude Code en esos sistemas no está verificado). Instalación personal para todos los proyectos: [docs/personal-install.es.md](docs/personal-install.es.md).
 
 El instalador muestra una vista previa por defecto, nunca pisa tus cambios y no tiene `--force`.
 
@@ -195,7 +197,8 @@ Usá pmc-security para inspeccionar el último commit
 | Entorno | Estado |
 | --- | --- |
 | Local, Windows 11 | Pruebas aprobadas; descubrimiento y guard verificados |
-| Local, Linux o macOS | No verificado |
+| Herramientas de Python en Windows, Linux y macOS (GitHub Actions, Python 3.11 y 3.13) | Las pruebas pasan |
+| Claude Code en Linux o macOS | No verificado |
 | Claude Code en la web (Cloud) | No verificado. Una sesión en la nube solo ve los archivos del repositorio: instalá en el `.claude/` del proyecto y versionalo |
 
 ## Uso junto con PMC Design Harness
@@ -210,7 +213,7 @@ python tools/validate_skills.py
 python tools/catalog.py --check
 ```
 
-Versión 0.1.0 en Windows 11 con Python 3.12: 664 pruebas, 0 fallos, 21 omitidas (dependen de la plataforma o del entorno).
+Versión 0.1.1, [GitHub Actions](https://github.com/Paul-M-Corrales/PMC-Harness/actions/workflows/ci.yml): 664 pruebas, 0 fallos en Ubuntu, Windows y macOS con Python 3.11 y 3.13. Las pruebas que dependen de la plataforma se omiten (48 en Ubuntu). Cubren las herramientas, no el comportamiento de un modelo.
 
 ## Actualización y vuelta atrás
 
@@ -234,6 +237,8 @@ Versión 0.1.0 en Windows 11 con Python 3.12: 664 pruebas, 0 fallos, 21 omitidas
 - La revisión dentro del flujo la hace el mismo agente que escribió el código; para una revisión aparte usá `pmc-qa`.
 - Algunos documentos están en un solo idioma, y la [referencia en español](docs/reference.es.md) no coincide sección por sección con la [inglesa](docs/reference.md).
 - `qa-browser` se probó solo en Windows con Chrome.
+- Los instaladores rechazan un destino que esté debajo de una carpeta enlazada, como `/tmp` o `/var` en macOS. Usá la ruta real.
+- `doctor` excluye la carpeta de trabajo de su búsqueda de herramientas comparando las rutas como texto: no reconoce una entrada de `PATH` que llegue a ella por un enlace simbólico.
 
 ## Costos externos
 
@@ -241,7 +246,7 @@ El repositorio es gratuito. Claude Code y Codex requieren tu propia suscripción
 
 ## Hoja de ruta
 
-Verificar Linux, macOS y la nube; medir el texto actual de las skills; ejercitar los tres agentes sin probar; verificar Codex; un comando de desinstalación. Son intenciones, no compromisos.
+Verificar el comportamiento de Claude Code en Linux, macOS y la nube; medir el texto actual de las skills; ejercitar los tres agentes sin probar; verificar Codex; un comando de desinstalación. Son intenciones, no compromisos.
 
 ## Contribuir, licencias y autoría
 

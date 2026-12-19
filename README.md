@@ -4,6 +4,8 @@
 
 **AI Agent Orchestration and Project Management Framework.**
 
+[![CI](https://github.com/Paul-M-Corrales/PMC-Harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Paul-M-Corrales/PMC-Harness/actions/workflows/ci.yml)
+
 [Español](README.es.md) · [Catalogue](docs/CATALOG.md) · [Reference](docs/reference.md) · [PMC Design Harness](https://github.com/Paul-M-Corrales/PMC-Design-Harness)
 
 Created by **Paúl Matías Corrales**. MIT licence.
@@ -32,7 +34,7 @@ Developers who use Claude Code (or Codex) on their own projects, new or existing
 | Implemented and verified by tests | Installers with preview, conflict detection, backups and recovery; `validate_skills`; `doctor`; local evidence and run records; eval scoring; catalogue drift check; guard hook rules |
 | Verified in Claude Code on Windows | The 6 skills and 7 agents are discovered from a project `.claude/` folder; the guard blocks reading `.env` |
 | Implemented with limitations | The `/pmc` flow, the skills and the agents. They are instructions: some manual runs were reported on earlier text, the current text is not benchmarked. Four agent roles were exercised once; three never |
-| Experimental | Codex variant (not verified); eval comparison tooling |
+| Experimental | Codex variant (the Python tools are tested there in CI; Claude Code use on those systems is not verified); eval comparison tooling |
 | Planned | See [Roadmap](#roadmap) |
 | Not available | Enforced orchestration, scheduling, a server or UI, automatic model training, automatic cost control |
 
@@ -195,7 +197,8 @@ Use pmc-security to inspect the last commit
 | Environment | State |
 | --- | --- |
 | Local, Windows 11 | Tests pass; discovery and guard verified |
-| Local, Linux or macOS | Not verified |
+| Python tools on Windows, Linux and macOS (GitHub Actions, Python 3.11 and 3.13) | Test suite passes |
+| Claude Code itself on Linux or macOS | Not verified |
 | Claude Code on the web (Cloud) | Not verified. Cloud sessions only see files in the repository, so install into the project `.claude/` and commit it |
 
 ## Using it with PMC Design Harness
@@ -210,7 +213,7 @@ python tools/validate_skills.py
 python tools/catalog.py --check
 ```
 
-Version 0.1.0 on Windows 11, Python 3.12: 664 tests, 0 failures, 21 skipped (platform or environment dependent).
+Version 0.1.1, [GitHub Actions](https://github.com/Paul-M-Corrales/PMC-Harness/actions/workflows/ci.yml): 664 tests, 0 failures on Ubuntu, Windows and macOS runners with Python 3.11 and 3.13. Platform-dependent tests are skipped (48 on Ubuntu). These tests cover the tools, not how a model behaves.
 
 ## Update and rollback
 
@@ -234,6 +237,8 @@ Version 0.1.0 on Windows 11, Python 3.12: 664 tests, 0 failures, 21 skipped (pla
 - Review inside the flow is by the same agent that wrote the code; use `pmc-qa` for a separate check.
 - Some internal documents and messages are in Spanish.
 - `qa-browser` was tried on Windows with Chrome only.
+- The installers refuse a target that sits under a linked folder, such as `/tmp` or `/var` on macOS. Use the real path.
+- `doctor` excludes the working directory from its tool search by comparing paths as text, so a `PATH` entry that reaches it through a symbolic link is not recognised.
 
 ## External costs
 
@@ -241,7 +246,7 @@ The repository is free. Claude Code and Codex need your own subscription or API 
 
 ## Roadmap
 
-Verify Linux, macOS and Cloud; benchmark the current skill text; exercise the three untested agents; verify Codex; an uninstall command. These are intentions, not commitments.
+Verify Claude Code behaviour on Linux, macOS and Cloud; benchmark the current skill text; exercise the three untested agents; verify Codex; an uninstall command. These are intentions, not commitments.
 
 ## Contributing, licences, authorship
 

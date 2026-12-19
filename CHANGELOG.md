@@ -2,6 +2,16 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-19
+
+### Added
+- Continuous integration on Windows, Linux and macOS (Python 3.11 and 3.13).
+- Command tables, Spanish catalogue and Spanish installation guide; the English installation guide is now in English.
+
+### Fixed
+- Tests that failed on hosted Windows and macOS runners.
+- The sample notes server no longer looks up a host name while binding, and the evaluation check waits up to 60 s for a server to start.
+
 ## [0.1.0] - 2026-12-19
 
 First public release.
