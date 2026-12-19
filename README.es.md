@@ -4,7 +4,7 @@
 
 **Marco de orquestación de agentes de IA y gestión de proyectos.**
 
-[English](README.md) · [Catálogo](docs/CATALOG.md) · [Referencia](docs/reference.es.md) · [PMC Design Harness](https://github.com/Paul-M-Corrales/PMC-Design-Harness)
+[English](README.md) · [Catálogo](docs/CATALOG.es.md) · [Referencia](docs/reference.es.md) · [PMC Design Harness](https://github.com/Paul-M-Corrales/PMC-Design-Harness)
 
 Creado por **Paúl Matías Corrales**. Licencia MIT.
 
@@ -78,6 +78,23 @@ flowchart TD
 | `qa-browser` | Prueba un flujo web local; necesita Agent Browser |
 | `handoff` | Guarda y retoma contexto en `.handoff/` |
 
+## Comandos
+
+| Comando | Qué hace | Escribe archivos |
+| --- | --- | --- |
+| `/pmc <pedido>` o `/pmc run <pedido>` | Flujo guiado: orientarse, planificar si hace falta, implementar, comprobar, revisar, informar | Sí, dentro del pedido |
+| `/pmc plan <pedido>` | Ticket ejecutable | No |
+| `/pmc review [alcance]` | Revisión de cambios de Git | No |
+| `/pmc qa <url> <flujo>` | Prueba de una página web local | Capturas; la página puede cambiar datos de la app |
+| `/pmc save <tema>` | Guarda un resumen | `.handoff/` |
+| `/pmc resume [tema]` | Recupera contexto, no implementa | No |
+| `/pmc continue <tema>` | Verifica un punto guardado y retoma su objetivo | Sí, dentro de ese objetivo |
+| `/pmc doctor` | Diagnóstico de la colección instalada | No |
+| `/pmc init [claude\|codex]` | Prepara `CLAUDE.md` o `AGENTS.md` | Ese archivo |
+| `/pmc help` | Ayuda corta | No |
+
+`/plan-task`, `/implement-task`, `/review-changes`, `/qa-browser` y `/handoff` también se pueden llamar directamente.
+
 ## Agentes y especialistas
 
 El coordinador es la sesión principal que ejecuta `pmc`. Los especialistas son opcionales.
@@ -92,7 +109,7 @@ El coordinador es la sesión principal que ejecuta `pmc`. Los especialistas son 
 | `pmc-cybersecurity` | Modelado de amenazas y pruebas no destructivas en entornos propios |
 | `pmc-marketing` | Material de lanzamiento; nunca publica |
 
-Entradas, salidas, permisos, ejemplos y límites de cada uno: [docs/CATALOG.md](docs/CATALOG.md) (en inglés).
+Entradas, salidas, permisos, ejemplos y límites de cada uno: [docs/CATALOG.es.md](docs/CATALOG.es.md).
 
 ## Herramientas
 
@@ -141,7 +158,7 @@ mkdir C:\ruta\proyecto\.claude\skills, C:\ruta\proyecto\.claude\agents
 .\.venv\Scripts\python.exe tools\install_skills.py --target C:\ruta\proyecto\.claude\skills --agents-target C:\ruta\proyecto\.claude\agents --apply
 ```
 
-En Linux o macOS usá `python3` y `.venv/bin/python` (no verificado). Instalación personal para todos los proyectos: [docs/personal-install.md](docs/personal-install.md).
+En Linux o macOS usá `python3` y `.venv/bin/python` (no verificado). Instalación personal para todos los proyectos: [docs/personal-install.es.md](docs/personal-install.es.md).
 
 El instalador muestra una vista previa por defecto, nunca pisa tus cambios y no tiene `--force`.
 

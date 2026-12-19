@@ -32,6 +32,7 @@ jobs:
         run: |
           echo "TMPDIR=$(python -c 'import os,tempfile;print(os.path.realpath(tempfile.gettempdir()))')" >> "$GITHUB_ENV"
           echo "127.0.0.1 $(hostname)" | sudo tee -a /etc/hosts
+          python -c "import socket,time; t=time.time(); n=socket.getfqdn('127.0.0.1'); print('DIAG getfqdn', n, round(time.time()-t,1))"
       - run: python -m unittest discover -s tests
       - run: python tools/validate_skills.py
       - run: python tools/catalog.py --check

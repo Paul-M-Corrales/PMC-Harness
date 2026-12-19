@@ -78,6 +78,23 @@ flowchart TD
 | `qa-browser` | Checks a local web flow; needs Agent Browser |
 | `handoff` | Saves and resumes context in `.handoff/` |
 
+## Commands
+
+| Command | What it does | Writes files |
+| --- | --- | --- |
+| `/pmc <request>` or `/pmc run <request>` | Guided flow: orient, plan if needed, implement, check, review, report | Yes, within the request |
+| `/pmc plan <request>` | Executable ticket | No |
+| `/pmc review [scope]` | Review of Git changes | No |
+| `/pmc qa <url> <flow>` | Check of a local web page | Screenshots; the page may change app data |
+| `/pmc save <topic>` | Saves a handoff | `.handoff/` |
+| `/pmc resume [topic]` | Recovers context, implements nothing | No |
+| `/pmc continue <topic>` | Verifies a saved checkpoint and resumes its goal | Yes, within that goal |
+| `/pmc doctor` | Diagnostic of the installed collection | No |
+| `/pmc init [claude\|codex]` | Prepares `CLAUDE.md` or `AGENTS.md` | That file |
+| `/pmc help` | Short help | No |
+
+`/plan-task`, `/implement-task`, `/review-changes`, `/qa-browser` and `/handoff` can also be called directly.
+
 ## Agents and specialists
 
 The coordinator is the main session running `pmc`. Specialists are optional.
@@ -141,7 +158,7 @@ mkdir C:\path\project\.claude\skills, C:\path\project\.claude\agents
 .\.venv\Scripts\python.exe tools\install_skills.py --target C:\path\project\.claude\skills --agents-target C:\path\project\.claude\agents --apply
 ```
 
-On Linux or macOS use `python3` and `.venv/bin/python` (not verified). Personal installation for all projects: [docs/personal-install.md](docs/personal-install.md) (in Spanish).
+On Linux or macOS use `python3` and `.venv/bin/python` (not verified). Personal installation for all projects: [docs/personal-install.md](docs/personal-install.md).
 
 The installer previews by default, never overwrites your changes and has no `--force`.
 

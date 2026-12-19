@@ -77,6 +77,10 @@ Estado: fundación inicial. Seis skills (cinco capacidades más la entrada `pmc`
 - `evals/`: casos originales, rúbricas, formatos y ejemplos; `evals/comparison/` contiene la comparación
   de tareas usada para esas 12 sesiones (casos, comprobaciones externas, calendario; los registros de corrida no se guardan aquí) y su [protocolo](../evals/comparison/PROTOCOL.md).
 
+## review-changes
+
+Revisa en solo lectura los cambios de Git (en stage, sin stage, sin seguimiento o un rango de commits) e informa los hallazgos confirmados separados de las dudas.
+
 ## plan-task
 
 Convierte un pedido de desarrollo en un ticket ejecutable: contexto verificado,
@@ -470,6 +474,17 @@ py -3 -m venv .venv
 ```
 
 La única dependencia es PyYAML (versión fijada en `requirements-dev.txt`).
+
+## Puntuar un ejemplo
+
+```powershell
+.\.venv\Scripts\python.exe tools\score.py score `
+  --rubric evals\rubrics\seeded-pagination.json `
+  --run evals\examples\example-seeded-pagination.run.json `
+  --labels evals\examples\example-seeded-pagination.labels.json
+```
+
+Agregá `--require-real` para rechazar datos de ejemplo.
 
 ## Instalador local (`install_skills`)
 

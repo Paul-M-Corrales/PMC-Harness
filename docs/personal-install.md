@@ -1,19 +1,21 @@
-# Instalación personal de PMC
+# Personal installation
 
-PMC mantiene `skills/` y `agents/` como fuentes de workflow y roles. `tools/install_skills.py` instala la variante Claude; `tools/install_codex.py` genera la variante Codex desde esas fuentes. `tools/install_pmc.py` ofrece una entrada para elegir `claude`, `codex` o `both`. La vista previa es el comportamiento predeterminado. No hay hooks ni cambios de configuración global.
+[Español](personal-install.es.md)
 
-## Rutas
+`skills/` and `agents/` are the sources of the workflow and the roles. `tools/install_skills.py` installs the Claude Code variant; `tools/install_codex.py` generates the Codex variant from the same sources. `tools/install_pmc.py` is a single entry point for `claude`, `codex` or `both`. Preview is the default. No hooks or global configuration changes are made by these installers.
 
-| Motor | Skills personales | Roles | Manifiesto y respaldos |
+## Destinations
+
+| Client | Personal skills | Roles | Manifest and backups |
 | --- | --- | --- | --- |
-| Claude Code | `~/.claude/skills/<6 skills>/` | `~/.claude/agents/pmc-*.md` | `.pmc-installer/` separado en las carpetas de skills y agentes |
-| Codex | `~/.agents/skills/<13 skills>/` | `~/.codex/agents/pmc-*.toml` | `~/.codex/.pmc-codex/manifest.json` y `backups/<id>/` |
+| Claude Code | `~/.claude/skills/<6 skills>/` | `~/.claude/agents/pmc-*.md` | `.pmc-installer/` inside the skills and agents folders |
+| Codex | `~/.agents/skills/<13 skills>/` | `~/.codex/agents/pmc-*.toml` | `~/.codex/.pmc-codex/manifest.json` and `backups/<id>/` |
 
-Las rutas Codex personales son las de la [documentación actual de skills](https://learn.chatgpt.com/docs/build-skills) y [subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents). En Codex CLI 0.163.0 se comprobó que `~/.codex/skills/.system` contiene skills del sistema; el instalador PMC no escribe allí. Ninguna instalación personal se ejecutó durante la preparación de este documento.
+The Codex paths follow its documentation for [skills](https://learn.chatgpt.com/docs/build-skills) and [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents). The installer does not write to `~/.codex/skills/.system`.
 
-## Desde un clon limpio
+## From a clean clone
 
-En PowerShell:
+PowerShell:
 
 ```powershell
 git clone https://github.com/Paul-M-Corrales/PMC-Harness.git
@@ -21,41 +23,35 @@ cd PMC-Harness
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 
-# Elegir claude, codex o both. Primero revisar la vista previa JSON.
-.\.venv\Scripts\python.exe -B tools/install_pmc.py --engine codex --home "$env:USERPROFILE"
-.\.venv\Scripts\python.exe -B tools/install_pmc.py --engine codex --home "$env:USERPROFILE" --apply
+# Choose claude, codex or both. Read the JSON preview first.
+.\.venv\Scripts\python.exe -B tools/install_pmc.py --engine claude --home "$env:USERPROFILE"
+.\.venv\Scripts\python.exe -B tools/install_pmc.py --engine claude --home "$env:USERPROFILE" --apply
 ```
 
-En macOS o Linux, usar `python3 -m venv .venv`, `.venv/bin/python` y omitir `--home` para usar `Path.home()`. Python 3.11+ y PyYAML 6.0.3 son necesarios para validar las fuentes; el instalador nunca instala dependencias. Repetir `--apply` después de una nueva vista previa para actualizar desde el mismo clon. Reiniciar Codex si el cliente abierto no muestra skills recién instaladas.
+On macOS or Linux use `python3 -m venv .venv`, `.venv/bin/python`, and omit `--home` to use your home folder. Python 3.11+ and PyYAML 6.0.3 are needed to validate the sources; the installer never installs dependencies. To update, preview again and repeat `--apply`.
 
-La entrada común comprueba primero todos los destinos seleccionados. Con `--engine both`, un conflicto Claude o Codex bloquea ambos antes de escribir. Si faltan las carpetas Claude, la vista previa las simula en un temporal y las enumera como pendientes de crear; `--apply` las crea antes de llamar al instalador Claude. Codex crea solo sus rutas administradas. Se conservan archivos ajenos y configuraciones como `~/.codex/config.toml`; los archivos distintos sin un hash de propiedad válido son conflictos. No existe `--force`.
+The common entry point checks every selected destination first. With `--engine both`, a conflict on either side blocks both before writing. Other files and settings such as `~/.codex/config.toml` are preserved; a different file without a valid ownership hash is a conflict. There is no `--force`.
 
-Los dos instaladores mantienen manifiestos y respaldos propios. Una instalación `both` no es atómica: si falla el segundo motor después de aplicar el primero, el resultado indica fallo parcial y los IDs de respaldo del primero. Revisar esos IDs y recuperar de forma explícita; no borrar carpetas manualmente. No editar los archivos administrados antes de recuperar: los hashes protegen los cambios posteriores del usuario.
+A `both` installation is not atomic: if the second client fails after the first was applied, the result reports a partial failure and the backup ids of the first. Recover explicitly with those ids.
 
-## Recuperación
+## Recovery
 
-Desde el clon, sustituir `<ID>` por el ID emitido al aplicar. Cada motor tiene su propio ID. La recuperación Codex usa el mismo `--personal-home` que la instalación:
+Replace `<ID>` with the id printed when applying. Each client has its own.
 
 ```powershell
 .\.venv\Scripts\python.exe -B tools/install_codex.py --personal-home "$env:USERPROFILE" --recover <ID> --apply
+
+.\.venv\Scripts\python.exe -B tools/install_skills.py --target "$env:USERPROFILE\.claude\skills" --recover <SKILLS_ID>
+.\.venv\Scripts\python.exe -B tools/install_skills.py --target "$env:USERPROFILE\.claude\skills" --recover <SKILLS_ID> --apply
+.\.venv\Scripts\python.exe -B tools/install_skills.py --agents-target "$env:USERPROFILE\.claude\agents" --kind agents --recover <AGENTS_ID> --apply
 ```
 
-Claude permite vista previa de cada recuperación y exige IDs separados para skills y agentes:
+For a single project, `tools/install_codex.py --project <root>` writes `.agents/skills`, `.codex/agents` and `.pmc-codex` there. A personal installation does not move or adopt project installations.
+
+## Verification and limits
 
 ```powershell
-.\.venv\Scripts\python.exe -B tools/install_skills.py --target "$env:USERPROFILE\.claude\skills" --recover <ID_SKILLS>
-.\.venv\Scripts\python.exe -B tools/install_skills.py --target "$env:USERPROFILE\.claude\skills" --recover <ID_SKILLS> --apply
-.\.venv\Scripts\python.exe -B tools/install_skills.py --agents-target "$env:USERPROFILE\.claude\agents" --kind agents --recover <ID_AGENTS>
-.\.venv\Scripts\python.exe -B tools/install_skills.py --agents-target "$env:USERPROFILE\.claude\agents" --kind agents --recover <ID_AGENTS> --apply
+.\.venv\Scripts\python.exe -B -m unittest tests.test_install_codex tests.test_install_pmc tests.test_codex_agents tests.test_install_skills -q
 ```
 
-Para una instalación de proyecto existente, `tools/install_codex.py --project <raíz>` conserva sus rutas `.agents/skills`, `.codex/agents` y `.pmc-codex`. La instalación personal no mueve, modifica ni adopta esas instalaciones de proyecto.
-
-## Verificación y límites
-
-```powershell
-.\.venv\Scripts\python.exe -B -m unittest tests.test_install_codex tests.test_install_pmc tests.test_codex_agents -q
-.\.venv\Scripts\python.exe -B -m unittest discover -s tests -p test_install_skills.py
-```
-
-La instalación de TOML verifica formato, hashes y ubicaciones. La selección de subagentes PMC personalizados no se demostró en Codex CLI 0.163.0; las siete skills de especialización son la vía compatible en el agente principal y deben declararse así. Tampoco se demostró una transferencia automática Claude→Codex. Un cliente con políticas de lectura más restrictivas puede descubrir skills y aun así bloquear comandos de lectura del proyecto.
+These tests check format, hashes and locations. Selecting custom PMC subagents was not demonstrated in Codex CLI 0.163.0, and no automatic Claude to Codex transfer was demonstrated. A client with stricter read policies can discover the skills and still block project reads.
