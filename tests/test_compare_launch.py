@@ -133,7 +133,8 @@ class TimeoutTest(LaunchBase):
         root, r = self.launch("import time;time.sleep(120)", limit=1.0)
         self.assertLess(time.monotonic() - started, 30)
         self.assertEqual((r["outcome"], r["timed_out"], r["exit_code"]), ("timeout", True, None))
-        self.assertGreaterEqual(r["duration_seconds"], 1.0)
+        # The Windows monotonic clock advances in steps of about 16 ms: a 1 s wait was measured as 0.999.
+        self.assertGreaterEqual(r["duration_seconds"], 0.95)
         self.assertEqual((r["cleanup"]["status"], r["cleanup"]["active_after"], r["cleanup"]["terminated"]), ("confirmed", 0, True))
         self.assertFalse(alive(r["pid"]))
         self.assertFalse(cl.usable(r))  # a timeout is a kept, interrupted result, never reported as a clean exit
