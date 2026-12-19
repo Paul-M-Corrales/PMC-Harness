@@ -173,7 +173,8 @@ class TemporaryFileSafetyTest(unittest.TestCase):
                 code, _ = sync.sync(self.repo, write=True)
                 self.assert_generated_and_external_untouched(name, code)
                 self.assertTrue(link.is_symlink(), "the pre-existing link must be left in place")
-                self.assertEqual(os.readlink(link), str(self.external))
+                # Windows may report the target with the extended-length prefix.
+                self.assertEqual(os.readlink(link).removeprefix("\\\\?\\"), str(self.external))
                 link.unlink()
 
     def test_a_preexisting_hard_link_named_like_the_old_temporary_is_not_written_through(self):

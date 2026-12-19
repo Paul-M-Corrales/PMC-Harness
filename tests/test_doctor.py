@@ -599,7 +599,12 @@ class InstalledModeTest(DoctorTestCase):
         self.assertNotIn(SECRET, doctor.render_json(report))
 
     def test_comparing_a_tree_with_itself_is_refused(self):
-        for source in (self.installed, self.installed / ".", Path(os.path.relpath(self.installed))):
+        sources = [self.installed, self.installed / "."]
+        try:
+            sources.append(Path(os.path.relpath(self.installed)))
+        except ValueError:  # Windows: the temporary folder is on another drive, so no relative path exists
+            pass
+        for source in sources:
             with self.subTest(source=str(source)):
                 report = doctor.diagnose(source, self.installed, which=no_tools)
                 check = by_id(report)["roots:root.source"]
