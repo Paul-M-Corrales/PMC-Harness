@@ -12,8 +12,8 @@ import tempfile
 import time
 from pathlib import Path
 
-# Generous on purpose: on hosted macOS runners the name lookup that http.server
-# does while binding to 127.0.0.1 was measured at 35 s.
+# Generous on purpose: an app built on http.server resolves a host name while binding, which was
+# measured at 35 s on hosted macOS runners.
 START_TIMEOUT = 60
 
 

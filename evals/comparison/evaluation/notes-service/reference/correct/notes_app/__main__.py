@@ -1,6 +1,7 @@
 """Entry point: python -m notes_app --port PORT"""
 import argparse
 import json
+import socketserver
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from notes_app.store import NoteStore
@@ -62,11 +63,19 @@ def make_handler(store):
     return Handler
 
 
+class LoopbackServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer also resolves the host name while binding, which was measured at tens of seconds on
+        # hosted macOS runners. Binding does not need it.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 def main():
     parser = argparse.ArgumentParser(prog="notes_app")
     parser.add_argument("--port", type=int, required=True)
     args = parser.parse_args()
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(NoteStore()))
+    server = LoopbackServer(("127.0.0.1", args.port), make_handler(NoteStore()))
     try:
         server.serve_forever()
     except KeyboardInterrupt:
